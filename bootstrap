@@ -119,6 +119,8 @@ configure_dotvim() {
 configure_dotgit() {
   link_file $WORKSPACE_PATH/dotgit/gitconfig ~/.gitconfig
   link_file $WORKSPACE_PATH/dotgit/gitignore ~/.gitignore
+  link_file $WORKSPACE_PATH/dotgit/githooks ~/.githooks
+  chmod 755 ~/.githooks/*
 }
 
 symlink_drive() {

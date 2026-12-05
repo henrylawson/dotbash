@@ -56,7 +56,28 @@ EOF
     sudo apt update -y
   fi
 
-  sudo apt install 1password -y
+  sudo apt install 1password 1password-cli -y
+}
+
+install_gitleaks() {
+  if hash gitleaks 2>/dev/null
+  then
+    echo "gitleaks already installed"
+  else
+    local arch gitleaks_arch gitleaks_ver tmp_dir
+    arch="$(dpkg --print-architecture)"
+    case "${arch}" in
+      amd64) gitleaks_arch="x64" ;;
+      arm64) gitleaks_arch="arm64" ;;
+      *) echo "Unsupported architecture for gitleaks: ${arch}" >&2; return 1 ;;
+    esac
+    gitleaks_ver="$(curl -fsSL https://api.github.com/repos/gitleaks/gitleaks/releases/latest | jq -r .tag_name | tr -d v)"
+    tmp_dir="$(mktemp -d)"
+    curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${gitleaks_ver}/gitleaks_${gitleaks_ver}_linux_${gitleaks_arch}.tar.gz" \
+      | tar -xz -C "${tmp_dir}" gitleaks
+    sudo install -m 0755 "${tmp_dir}/gitleaks" /usr/local/bin/gitleaks
+    rm -rf "${tmp_dir}"
+  fi
 }
 
 install_terraform() {
@@ -317,6 +338,7 @@ customize_ubuntu_and_gnome() {
 install_rclone
 install_google_chrome
 install_1password
+install_gitleaks
 install_terraform
 install_docker
 install_vscode

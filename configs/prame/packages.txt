@@ -38,3 +38,5 @@ net-tools
 edid-decode
 ripgrep
 zoxide
+git-filter-repo
+jq

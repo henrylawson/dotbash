@@ -5,9 +5,11 @@ export PATH=$PATH:/usr/local/go/bin
 export CLOUDSDK_PYTHON_SITEPACKAGES=1
 
 # ssh agent
-if [ -S "$HOME/.1password/t/agent.sock" ]; then
+if [ -S "$HOME/.1password/agent.sock" ]; then
+    export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+elif [ -S "$HOME/.1password/t/agent.sock" ]; then
     export SSH_AUTH_SOCK="$HOME/.1password/t/agent.sock"
-elif [ -z "$SSH_AUTH_SOCK" ] ; then
+elif [ -z "${SSH_AUTH_SOCK:-}" ] ; then
     eval `ssh-agent` &> /dev/null
 fi
 
