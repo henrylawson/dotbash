@@ -123,10 +123,6 @@ configure_dotgit() {
   chmod 755 ~/.githooks/*
 }
 
-symlink_drive() {
-  ln -sfn /Volumes/GoogleDrive/My\ Drive/Dotfiles/GnuPG ~/.gnupg
-}
-
 update_all_apps() {
   $WORKSPACE_PATH/dotbash/bash/bin/updateall
 }
